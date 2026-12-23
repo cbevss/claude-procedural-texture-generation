@@ -1,0 +1,68 @@
+{
+  "name": "hammered-copper",
+  "seed": 4,
+  "size": 256,
+  "tile_size_m": 0.4,
+  "height_amplitude_m": 0.004,
+  "texels_per_metre": 640.0,
+  "height_clipped_share": 0.0,
+  "measured": {
+    "height_range": [
+      0.074,
+      0.891
+    ],
+    "ao_mean": 0.999,
+    "roughness_range": [
+      0.24,
+      0.64
+    ],
+    "metallic_between_share": 0.0,
+    "normal_levels": 34
+  },
+  "maps": {
+    "basecolor": {
+      "file": "hammered-copper_basecolor.png",
+      "bits": 8,
+      "colour_space": "sRGB",
+      "sha256": "0d8434a58b10489c756d90c34855796a954a3a62538a4ac89958676c6f95ac2b"
+    },
+    "height": {
+      "file": "hammered-copper_height.png",
+      "bits": 16,
+      "colour_space": "linear",
+      "sha256": "bf00d501443072ff3d456de97d509522059a05b770e4e8d8bc23acc0a9bc0db7"
+    },
+    "normal": {
+      "file": "hammered-copper_normal.png",
+      "bits": 8,
+      "colour_space": "linear",
+      "sha256": "cd425d7516129b5b1b05a67c1fa02c5ba9c95bcbc375dd6f13a5dbd55c2c2e92",
+      "convention": "OpenGL (+Y up)"
+    },
+    "roughness": {
+      "file": "hammered-copper_roughness.png",
+      "bits": 8,
+      "colour_space": "linear",
+      "sha256": "7f458f11b3e1fab2f9e0713df27b4245df4f8b9db28182cb2288917c58c6c68a"
+    },
+    "metallic": {
+      "file": "hammered-copper_metallic.png",
+      "bits": 8,
+      "colour_space": "linear",
+      "sha256": "f19e1d8eb9a3e5be118fd10d537b1ac5a9e6fbb7eae5b5ccd49eb51ebf768a44"
+    },
+    "ao": {
+      "file": "hammered-copper_ao.png",
+      "bits": 8,
+      "colour_space": "linear",
+      "sha256": "d10f459c5edc691b1f85b5f96a7d77e00c3589be88fd50efe7df5a664bb34d7d"
+    },
+    "orm": {
+      "file": "hammered-copper_orm.png",
+      "bits": 8,
+      "colour_space": "linear",
+      "sha256": "5cab52c7730c6e451f8973da099641d717f282945b17f738819543b38a369116",
+      "channels": "R=occlusion G=roughness B=metallic"
+    }
+  }
+}

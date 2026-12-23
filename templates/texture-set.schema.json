@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Texture set preset for make_texture_set.py",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "tile_size_m", "height_amplitude_m", "layers", "height", "basecolor", "roughness"],
+  "properties": {
+    "name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+    "description": {"type": "string"},
+    "seed": {"type": "integer"},
+    "tile_size_m": {"type": "number", "exclusiveMinimum": 0},
+    "height_amplitude_m": {"type": "number", "exclusiveMinimum": 0},
+    "ao_radius_m": {"type": "number", "exclusiveMinimum": 0},
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "noise"],
+        "properties": {
+          "name": {"type": "string"},
+          "noise": {"enum": ["fbm", "billow", "turbulence", "ridged", "value", "perlin", "simplex", "torus", "worley", "constant"]},
+          "cells": {"oneOf": [{"type": "integer", "minimum": 1}, {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 2, "maxItems": 2}]},
+          "octaves": {"type": "integer", "minimum": 1},
+          "gain": {"type": "number"},
+          "lacunarity": {"type": "integer", "minimum": 1},
+          "basis": {"enum": ["value", "perlin", "simplex"]},
+          "feature": {"enum": ["f1", "f2", "f2-f1", "edge", "id"]},
+          "jitter": {"type": "number", "minimum": 0, "maximum": 1},
+          "metric": {"enum": ["euclidean", "manhattan", "chebyshev"]},
+          "seed": {"type": "integer"},
+          "warp": {
+            "type": "object",
+            "required": ["strength"],
+            "properties": {"strength": {"type": "number"}, "cells": {"type": "integer", "minimum": 1}, "octaves": {"type": "integer", "minimum": 1}}
+          },
+          "remap": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+          "smooth": {"type": "boolean"},
+          "value": {"type": "number"}
+        }
+      }
+    },
+    "height": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["layer"],
+        "properties": {
+          "layer": {"type": "string"},
+          "op": {"enum": ["set", "add", "subtract", "multiply", "max", "min", "mix"]},
+          "weight": {"type": "number"},
+          "mask": {"type": "string"}
+        }
+      }
+    },
+    "basecolor": {
+      "type": "object",
+      "required": ["ramp"],
+      "properties": {
+        "source": {"type": "string"},
+        "ramp": {"type": "array", "minItems": 1, "items": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}], "minItems": 2, "maxItems": 2}},
+        "overlays": {"type": "array", "items": {"type": "object", "required": ["mask", "colour"], "properties": {"mask": {"type": "string"}, "colour": {"type": "string"}, "opacity": {"type": "number"}}}}
+      }
+    },
+    "roughness": {"$ref": "#/$defs/channel"},
+    "metallic": {"$ref": "#/$defs/channel"}
+  },
+  "$defs": {
+    "channel": {
+      "type": "object",
+      "required": ["value"],
+      "properties": {
+        "value": {"type": "number", "minimum": 0, "maximum": 1},
+        "add": {"type": "array", "items": {"type": "object", "required": ["layer"], "properties": {"layer": {"type": "string"}, "amount": {"type": "number"}}}}
+      }
+    }
+  }
+}

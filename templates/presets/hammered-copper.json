@@ -1,0 +1,27 @@
+{
+  "name": "hammered-copper",
+  "description": "Planished copper: shallow overlapping hammer dimples with tarnish in the creases.",
+  "seed": 4,
+  "tile_size_m": 0.4,
+  "height_amplitude_m": 0.004,
+  "ao_radius_m": 0.012,
+  "layers": [
+    {"name": "dimples", "noise": "worley", "cells": 9, "feature": "f1", "jitter": 0.8,
+     "warp": {"strength": 0.01, "cells": 6, "octaves": 3}, "remap": [0.0, 0.85, 0.0, 1.0], "smooth": true},
+    {"name": "wave", "noise": "fbm", "cells": 3, "octaves": 3, "seed": 2},
+    {"name": "tarnish", "noise": "fbm", "cells": 4, "octaves": 6, "seed": 9,
+     "remap": [0.47, 0.68, 0.0, 1.0], "smooth": true},
+    {"name": "specks", "noise": "value", "cells": 128, "seed": 21, "remap": [0.6, 0.9, 0.0, 1.0]}
+  ],
+  "height": [
+    {"layer": "dimples", "op": "set", "weight": 0.7},
+    {"layer": "wave", "op": "add", "weight": 0.3}
+  ],
+  "basecolor": {
+    "source": "dimples",
+    "ramp": [[0.0, "#f7bc9e"], [1.0, "#ecae90"]],
+    "overlays": [{"mask": "tarnish", "colour": "#ad7862", "opacity": 0.75}]
+  },
+  "roughness": {"value": 0.24, "add": [{"layer": "tarnish", "amount": 0.3}, {"layer": "specks", "amount": 0.1}]},
+  "metallic": {"value": 1.0}
+}

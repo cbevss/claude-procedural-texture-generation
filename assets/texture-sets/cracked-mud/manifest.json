@@ -1,0 +1,68 @@
+{
+  "name": "cracked-mud",
+  "seed": 11,
+  "size": 256,
+  "tile_size_m": 1.2,
+  "height_amplitude_m": 0.025,
+  "texels_per_metre": 213.33333333333334,
+  "height_clipped_share": 0.0,
+  "measured": {
+    "height_range": [
+      0.097,
+      0.973
+    ],
+    "ao_mean": 0.923,
+    "roughness_range": [
+      0.844,
+      0.916
+    ],
+    "metallic_between_share": 0.0,
+    "normal_levels": 215
+  },
+  "maps": {
+    "basecolor": {
+      "file": "cracked-mud_basecolor.png",
+      "bits": 8,
+      "colour_space": "sRGB",
+      "sha256": "8cce1421cb2d618f9e7276d604d8cbcf4c270c88fde0149859dbc606e64110eb"
+    },
+    "height": {
+      "file": "cracked-mud_height.png",
+      "bits": 16,
+      "colour_space": "linear",
+      "sha256": "54300aee741bab16b4464865142ec9559c2cd87b0cf29740643726e77eb0a3c1"
+    },
+    "normal": {
+      "file": "cracked-mud_normal.png",
+      "bits": 8,
+      "colour_space": "linear",
+      "sha256": "75e21afe02ecb1fe41a55f52877765abea45ccc9404bbbca0629a280b664bc1b",
+      "convention": "OpenGL (+Y up)"
+    },
+    "roughness": {
+      "file": "cracked-mud_roughness.png",
+      "bits": 8,
+      "colour_space": "linear",
+      "sha256": "e9bb0d2e8fb252058a6436256eb388a3c7feda9f30f90f0ff7be399c52b76f15"
+    },
+    "metallic": {
+      "file": "cracked-mud_metallic.png",
+      "bits": 8,
+      "colour_space": "linear",
+      "sha256": "39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf"
+    },
+    "ao": {
+      "file": "cracked-mud_ao.png",
+      "bits": 8,
+      "colour_space": "linear",
+      "sha256": "68ce7f39fc99e41f35d65255f4d702f6a0e0a2013e7f4038e6e29749913d19c3"
+    },
+    "orm": {
+      "file": "cracked-mud_orm.png",
+      "bits": 8,
+      "colour_space": "linear",
+      "sha256": "e1bd0d35c5b54c4ed9145ba0101eb80cc84719309a40aee9094619ab8ba4934d",
+      "channels": "R=occlusion G=roughness B=metallic"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "terrazzo",
+  "description": "Polished terrazzo: three chip colours chosen per cell by the Worley id, set in pale cement.",
+  "seed": 7,
+  "tile_size_m": 0.8,
+  "height_amplitude_m": 0.0004,
+  "ao_radius_m": 0.004,
+  "layers": [
+    {"name": "chip", "noise": "worley", "cells": 40, "feature": "id", "jitter": 0.9},
+    {"name": "cement", "noise": "worley", "cells": 40, "feature": "edge", "jitter": 0.9,
+     "remap": [0.08, 0.12, 1.0, 0.0]},
+    {"name": "wave", "noise": "fbm", "cells": 4, "octaves": 5, "seed": 9}
+  ],
+  "height": [
+    {"layer": "wave", "op": "set", "weight": 1.0},
+    {"layer": "cement", "op": "subtract", "weight": 0.2}
+  ],
+  "basecolor": {
+    "source": "chip",
+    "ramp": [[0.0, "#8a5a44"], [0.33, "#8a5a44"], [0.3301, "#d8cfc0"], [0.66, "#d8cfc0"],
+             [0.6601, "#4d5552"], [1.0, "#4d5552"]],
+    "overlays": [{"mask": "cement", "colour": "#aaa59c"}]
+  },
+  "roughness": {"value": 0.12, "add": [{"layer": "cement", "amount": 0.12}, {"layer": "wave", "amount": 0.08}]},
+  "metallic": {"value": 0.0}
+}

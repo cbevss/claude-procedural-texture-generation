@@ -1,0 +1,18 @@
+{
+  "blender": "5.3.1",
+  "size": 512,
+  "tile_size_m": 1.0,
+  "height_amplitude_m": 0.08,
+  "ao_radius_m": 0.1,
+  "normal": {
+    "mean_angle_deg": 0.178,
+    "p99_angle_deg": 0.48,
+    "mean_angle_if_green_flipped_deg": 14.535
+  },
+  "ao": {
+    "mean_abs_error": 0.0027,
+    "correlation": 0.964,
+    "blender_mean": 0.9856,
+    "maps_py_mean": 0.9855
+  }
+}

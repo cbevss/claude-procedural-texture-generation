@@ -1,0 +1,29 @@
+{
+  "name": "cracked-mud",
+  "description": "Dried clay broken into plates, with curled edges and fine grit.",
+  "seed": 11,
+  "tile_size_m": 1.2,
+  "height_amplitude_m": 0.025,
+  "ao_radius_m": 0.04,
+  "layers": [
+    {"name": "plates", "noise": "worley", "cells": 6, "feature": "edge", "jitter": 0.95,
+     "warp": {"strength": 0.035, "cells": 5, "octaves": 4}, "remap": [0.0, 0.09, 0.0, 1.0], "smooth": true},
+    {"name": "swell", "noise": "worley", "cells": 6, "feature": "edge", "jitter": 0.95,
+     "warp": {"strength": 0.035, "cells": 5, "octaves": 4}, "remap": [0.0, 0.5, 0.0, 1.0]},
+    {"name": "undulation", "noise": "fbm", "cells": 3, "octaves": 5, "seed": 3},
+    {"name": "grit", "noise": "fbm", "cells": 32, "octaves": 3, "seed": 5, "basis": "value"}
+  ],
+  "height": [
+    {"layer": "plates", "op": "set", "weight": 0.62},
+    {"layer": "swell", "op": "subtract", "weight": 0.16},
+    {"layer": "undulation", "op": "add", "weight": 0.4},
+    {"layer": "grit", "op": "add", "weight": 0.12, "mask": "plates"}
+  ],
+  "basecolor": {
+    "source": "height",
+    "ramp": [[0.2, "#3f2e22"], [0.45, "#7a5a41"], [0.75, "#a98663"], [1.0, "#bfa07c"]],
+    "overlays": [{"mask": "cavity", "colour": "#2e2119", "opacity": 0.5}]
+  },
+  "roughness": {"value": 0.92, "add": [{"layer": "grit", "amount": -0.08}]},
+  "metallic": {"value": 0.0}
+}
